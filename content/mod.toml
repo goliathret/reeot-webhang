@@ -1,0 +1,76 @@
+[mod]
+id = "reeot_webhang"
+name = "Web Hang"
+version = "1.8.1"
+author = "EdgeOfTimeRecomp"
+description = "{hang} in the air hangs him from a web and lets go. {LS} swings, {down} goes down, {up} up, {B} shoots, {A} jumps off"
+api = "2.9"
+kind = "gameplay"
+
+[code]
+logic = "reeot_webhang.wasm"
+
+# Each begins with the key and button of an action of the game, until the player chooses others
+
+[[control]]
+name = "hang"
+label = "Web Hang"
+action = "wall"
+help = "In the air or on a ceiling: hangs him from a web. In the hang: lets go"
+
+[[control]]
+name = "down"
+label = "Hang: Down"
+action = "melee"
+help = "Hold it in the hang to go down the web"
+
+[[control]]
+name = "up"
+label = "Hang: Up"
+action = "ranged"
+help = "Hold it in the hang to go up the web, and at the top onto the ceiling"
+
+[[setting]]
+name = "swing_speed"
+default = 6.0
+min = 1.0
+max = 30.0
+step = 0.5
+unit = "m/s"
+help = "How fast {LS} swings the hero while he hangs. For comparison, a web swing of the game has 15 to 22. Low values are calm, high ones carry him far out"
+
+[[setting]]
+name = "fast_swing_speed"
+default = 11.0
+min = 1.0
+max = 40.0
+step = 0.5
+unit = "m/s"
+help = "How fast he swings while {RT} is held as well. Near this speed the hang can become a real web swing, when Hang Becomes Swing is on"
+
+[[setting]]
+name = "reel_speed"
+default = 9.0
+min = 1.0
+max = 30.0
+step = 0.5
+unit = "m/s"
+help = "How fast he goes down the web with {down} and up with {up}"
+
+[[setting]]
+name = "hang_to_swing"
+default = true
+label = "Hang Becomes Swing"
+help = "Hold {RT} and swing with {LS}. Near the top speed the hang becomes a web swing of the game. Off keeps him in the hang, however fast he is"
+
+[[setting]]
+name = "swing_to_hang"
+default = true
+label = "Swing Becomes Hang"
+help = "A web swing that has become slow below its web turns into the hang, and he stays up when {RT} is let go. Off ends the swing as in the game"
+
+[[setting]]
+name = "close_up"
+default = true
+label = "Calm Close-Up"
+help = "The camera comes near when he hangs calmly, and goes back when he moves. Not while enemies fight him"
